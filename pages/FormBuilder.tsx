@@ -6,6 +6,7 @@ import { aiService } from '../services/aiService';
 import { Button } from '../components/Button';
 import { Input } from '../components/Input';
 import { ChevronLeft, Sparkles, Plus, Trash2, Camera } from 'lucide-react';
+import { ProUpgradeModal, ProModalType } from '../components/ProUpgradeModal';
 
 export const FormBuilder: React.FC = () => {
   const navigate = useNavigate();
@@ -21,6 +22,9 @@ export const FormBuilder: React.FC = () => {
   const config = IDENTITY_CONFIGS[identityType];
   const [step, setStep] = useState(1);
   const [isAiLoading, setIsAiLoading] = useState(false);
+  
+  // Pro Modal State
+  const [showProModal, setShowProModal] = useState(false);
   
   // Form State
   const [formData, setFormData] = useState<CardData>({
@@ -49,6 +53,12 @@ export const FormBuilder: React.FC = () => {
   };
 
   const handleAiOptimize = async () => {
+    // Intercept with Pro Modal
+    setShowProModal(true);
+    
+    // Original Logic (Commented out effectively by the modal interception, 
+    // but kept structure if we were to allow free usage)
+    /* 
     if (!formData.bio) return;
     setIsAiLoading(true);
     try {
@@ -57,6 +67,7 @@ export const FormBuilder: React.FC = () => {
     } finally {
       setIsAiLoading(false);
     }
+    */
   };
 
   const handleExperienceAdd = () => {
@@ -281,6 +292,13 @@ export const FormBuilder: React.FC = () => {
            )}
         </div>
       </div>
+      
+      <ProUpgradeModal 
+        isOpen={showProModal} 
+        onClose={() => setShowProModal(false)} 
+        type="ai-optimize" 
+      />
+
     </div>
   );
 };
